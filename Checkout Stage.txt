@@ -1,0 +1,29 @@
+START
+  |
+  v
+Check MANUAL_ACTION
+  |
+  |-- Not "Deploy" → SKIP stage ❌
+  |
+  |-- "Deploy" → RUN ✅
+  |
+  v
+Clean workspace
+  |
+  v
+Print message
+  |
+  v
+Get Git credentials
+  |
+  v
+Run git clone command
+  |
+  v
+Download repository into workspace
+  |
+  v
+Print cloned files
+  |
+  v
+END

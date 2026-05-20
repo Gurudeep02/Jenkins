@@ -1,0 +1,28 @@
+START
+  |
+  v
+Print pipeline parameters
+  |
+  v
+Create artifact directory (QA)
+  |
+  v
+Create artifact directory (PROD)
+  |
+  v
+Set full permissions (777)
+  |
+  v
+Set owner (enplanrunner)
+  |
+  v
+Print directory details (ls -ld)
+  |
+  v
+Print directory paths
+  |
+  v
+List directory contents
+  |
+  v
+END

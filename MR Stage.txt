@@ -1,0 +1,119 @@
+START
+  |
+  v
+[Get MR ID from environment]
+  |
+  v
+Is MR ID present?
+  |----------------------------|
+  |                            |
+ NO                           YES
+  |                            |
+  v                            v
+Print "Not MR build"         Print MR ID
+Return (stop stage)          |
+                             v
+                    Get Project ID
+                             |
+                             v
+                    Fetch GitLab API token
+                             |
+                             v
+                     CALL GITLAB API (curl)
+                             |
+                             v
+                     Get JSON response
+                             |
+                             v
+                  Save MR_ID and MR_TITLE
+                             |
+                             v
+                   Is there API error?
+                   |----------------|
+                   |                |
+                  YES              NO
+                   |                |
+                   v                v
+           Print error           Lock resource
+           Return               (frontend-release-notes)
+                                    |
+                                    v
+                          [Only 1 build enters here]
+                                    |
+                                    v
+                         RUN SHELL SCRIPT (Release Logic)
+                                    |
+                                    v
+                   Create directory if not exists
+                                    |
+                                    v
+                Check release number file exists?
+                    |-----------------------|
+                    |                       |
+                   NO                      YES
+                    |                       |
+         Create file with "1"       Read release number
+                    |                       |
+                    v                       v
+               Use release number (e.g., 001)
+                                    |
+                                    v
+               Check release file exists (Release-001.md)
+                    |-----------------------|
+                    |                       |
+                   NO                      YES
+                    |                       |
+        Create release file            Use existing file
+        with default content               |
+                    |                       |
+                    v                       v
+               Create .mrs index file (if not exists)
+                                    |
+                                    v
+              Check if MR already exists in index file
+                    |---------------------------|
+                    |                           |
+                   YES                         NO
+                    |                           |
+            Do nothing                  Add MR to:
+                                         - .mrs file
+                                         - .md file
+                                    |
+                                    v
+              Copy Release file → CURRENT_RELEASE.md
+                                    |
+                                    v
+              Copy files to workspace directory
+                                    |
+                                    v
+                           EXIT LOCK BLOCK
+                                    |
+                                    v
+               Extract changed file paths from JSON
+                                    |
+                                    v
+               Loop through each changed file
+                                    |
+                                    v
+          Match file path with app names (appMap)
+                                    |
+                                    v
+               Add matching apps to list
+                                    |
+                                    v
+               Remove duplicate apps
+                                    |
+                                    v
+               Is app list empty?
+                |----------------|
+                |                |
+               YES              NO
+                |                |
+                v                v
+     Print "No apps found"      Print affected apps
+     Return                    |
+                              v
+               Save apps to ENV (comma separated)
+                              |
+                              v
+                             END
